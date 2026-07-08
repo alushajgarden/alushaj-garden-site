@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Alushaj Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--paper-soft); }
+  .admin-wrap { max-width: 760px; margin: 0 auto; padding: 60px 24px 100px; }
+  .admin-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+  .admin-card + .admin-card { margin-top: 24px; }
+  label { display: block; font-weight: 600; font-size: .85rem; margin: 14px 0 6px; }
+  input[type=password], input[type=text], input[type=file] {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; font-size: .95rem;
+  }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+  .msg { margin-top: 12px; font-size: .88rem; }
+  .msg.error { color: #b3261e; }
+  .msg.ok { color: var(--green-dark); }
+  .admin-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 14px; margin-top: 20px; }
+  .admin-thumb { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--paper-soft); }
+  .admin-thumb img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+  .admin-thumb .cap { padding: 8px 10px; font-size: .82rem; }
+  .admin-thumb .cap input { border: none; padding: 2px 0; font-size: .82rem; }
+  .admin-thumb .actions { display: flex; justify-content: space-between; padding: 0 10px 10px; }
+  .admin-thumb button { border: none; background: none; cursor: pointer; font-size: .78rem; font-weight: 700; }
+  .admin-thumb .save { color: var(--green-dark); }
+  .admin-thumb .del { color: #b3261e; }
+  #loginScreen, #panel { display: none; }
+  header.top { display:flex; align-items:center; gap: 12px; margin-bottom: 8px; }
+  header.top img { height: 34px; }
+  a.back { font-size: .85rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <header class="top">
+    <img src="images/logo-icon.png" alt="">
+    <div>
+      <div style="font-weight:800;">ALUSHAJ GARDEN</div>
+      <a class="back" href="index.html">&larr; Kthehu te faqja</a>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <div class="admin-card" id="loginScreen">
+    <h3 style="margin-top:0">Hyr si Admin</h3>
+    <p style="color:var(--ink-soft); font-size:.9rem;">Vendos fjalëkalimin për të menaxhuar foto në galeri.</p>
+    <label for="pw">Fjalëkalimi</label>
+    <input type="password" id="pw" placeholder="••••••••">
+    <div class="row">
+      <button class="btn btn-solid" id="loginBtn" style="color:#fff;">Hyr</button>
+    </div>
+    <div class="msg error" id="loginMsg"></div>
+  </div>
+
+  <!-- Panel -->
+  <div id="panel">
+    <div class="admin-card">
+      <h3 style="margin-top:0">Shto Foto në Galeri</h3>
+      <label for="photo">Foto</label>
+      <input type="file" id="photo" accept="image/*">
+      <label for="caption">Përshkrim (opsional)</label>
+      <input type="text" id="caption" placeholder="p.sh. Kositje bari - Prishtinë">
+      <div class="row">
+        <button class="btn btn-solid" id="uploadBtn" style="color:#fff;">Ngarko Foton</button>
+      </div>
+      <div class="msg" id="uploadMsg"></div>
+    </div>
+
+    <div class="admin-card">
+      <h3 style="margin-top:0">Foto Aktuale</h3>
+      <div class="admin-gallery" id="adminGallery"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

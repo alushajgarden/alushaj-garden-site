@@ -1,0 +1,20 @@
+[
+  {
+    "id": "seed-1",
+    "path": "images/service-mowing.jpg",
+    "caption": "Kositja e barit",
+    "uploadedAt": "2026-07-08T00:00:00.000Z"
+  },
+  {
+    "id": "seed-2",
+    "path": "images/service-hedges.jpg",
+    "caption": "Prerja e gardheve",
+    "uploadedAt": "2026-07-08T00:00:00.000Z"
+  },
+  {
+    "id": "seed-3",
+    "path": "images/service-stone.jpg",
+    "caption": "Gur dekorativ",
+    "uploadedAt": "2026-07-08T00:00:00.000Z"
+  }
+]
